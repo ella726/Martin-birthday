@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy Birthday, Martin — CORTIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Inter:wght@300;400;500;600&family=Noto+Serif+KR:wght@400;600;700&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- Right-side page index indicator (strict order 3 -> 10) -->
+  <nav class="page-nav" id="pageNav" aria-label="页面导航">
+    <button data-target="page-3" class="active" aria-label="第 3 页">03</button>
+    <button data-target="page-4" aria-label="第 4 页">04</button>
+    <button data-target="page-5" aria-label="第 5 页">05</button>
+    <button data-target="page-6" aria-label="第 6 页">06</button>
+    <button data-target="page-7" aria-label="第 7 页">07</button>
+    <button data-target="page-8" aria-label="第 8 页">08</button>
+    <button data-target="page-9" aria-label="第 9 页">09</button>
+    <button data-target="page-10" aria-label="第 10 页">10</button>
+    <button data-target="page-11" aria-label="第 11 页">11</button>
+  </nav>
+
+  <!-- Minimalist scroll indicator -->
+  <div class="scroll-cue" id="scrollCue">
+    <span class="cue-line"></span>
+    <span id="scrollCueText">03 / 10</span>
+    <span class="cue-line"></span>
+  </div>
+
+  <main id="stage">
+
+    <!-- ==================== PAGE 3 · BURNING LETTER ==================== -->
+    <section class="page" id="page-3" data-page="3" data-theme="light">
+      <div class="paper-reg tl">[ 03 ]</div>
+      <div class="paper-reg tr">FOR MARTIN</div>
+      <div class="paper-reg bl">BURN</div>
+      <div class="paper-reg br">19TH</div>
+
+      <div class="burn-letter-layer">
+        <div class="burn-letter-text" id="p3LetterText">
+          <p class="burn-para">끊임없이 흘러가는 이 시대 속에서, 천천히 걸어가도 괜찮아.</p>
+          <p class="burn-para">우리 언제나 그 좋은 순간들을 붙잡을 수 있기를. 좋은 아침, 좋은 오후, 좋은 밤. 복과 경사가 함께하고, 모든 일이 순조롭기를.</p>
+          <p class="burn-para">시간은 우리를 데리고 앞으로 나아가고, 그 사이의 굴곡을 넘어 너의 열아홉 살을 맞이해. 생일 축하해. 우리는 기다리는 걸 너무 좋아하잖아. 나는 네가 있는 그대로, 자유롭게, 무엇에도 얽매이지 않기를 바라. 뜨겁게, 찬란하게, 밝게 살아가길. 쉽게 불타오르고 쉽게 터져버리는 청춘 속에서, 부딪히고, 열광하고, 열정과 정면으로 마주하며 소년의 본성을 마음껏 펼치길. 세상은 온갖 색으로 가득하지만, 잿빛 감정 또한 청춘의 결 속에 스며 있어. 예민한 감정은 십 대 시절에 유독 넘쳐흐르며, 장마철 내내 이어지곤 해. 너는 강해지기를, 약하지 않기를, 더 이상 눈물로 내면의 고통을 표현하지 않기를 바라지. 예민함은 네가 너를 지키는 방식이자, 세상의 주름을 다려 펴고 고통을 느끼며 공감하는 열쇠야. 믿어줘, 너의 순수함과 선함이 너를 고통 속에서 나비처럼 날아오르게 할 거야.</p>
+          <p class="burn-para">Martin, 생일 축하해. 언제나 행복하길. 해가 깊어질수록 마음은 더 맑고 밝아지길.</p>
+        </div>
+      </div>
+
+      <canvas id="burn-canvas"></canvas>
+      <button class="replay-btn" id="p3ReplayBtn" type="button">Replay</button>
+      <div class="hint-pill" id="p3Hint">点击纸面点燃信纸</div>
+    </section>
+
+    <!-- ==================== PAGE 4 · PUZZLE ==================== -->
+    <section class="page" id="page-4" data-page="4" data-theme="light">
+      <div class="corner-meta">04 · PUZZLE</div>
+      <canvas id="p4-edge-canvas"></canvas>
+      <div class="puzzle-stage" aria-label="黑白水墨拼图">
+        <div class="puzzle-wash"></div>
+        <img class="puzzle-fused-bg" src="assets/img/page4-center-fused.jpg" alt="Martin 水墨融合拼图" loading="lazy" />
+        <img class="puzzle-frame-overlay" src="assets/img/page4-puzzle-alpha.png" alt="黑白水墨拼图框" loading="lazy" />
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5 · PHOTO WALL ==================== -->
+    <section class="page" id="page-5" data-page="5" data-theme="light">
+      <div class="corner-meta">05 · ARCHIVE</div>
+      <div class="wall-viewport" id="wallViewport">
+        <div class="wall-labels" id="wallLabels"></div>
+      </div>
+      <button class="replay-btn" id="p5ReplayBtn" type="button">Replay</button>
+      <div class="hint-pill" id="p5Hint">悬停或轻触照片恢复色彩</div>
+    </section>
+
+    <!-- ==================== PAGE 6 · BLOCKPRINT ==================== -->
+    <section class="page" id="page-6" data-page="6" data-theme="light">
+      <div class="corner-meta">06 · WOODCUT</div>
+      <div class="blockprint-frame" id="blockprintFrame">
+        <img class="blockprint-bg" src="assets/img/page6-bg.png" alt="黑白方块版画" loading="lazy" />
+        <!-- 8 real detected blockprint rectangles populated dynamically from manifest.js -->
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 7 · CASSETTE (SPOTIFY) ==================== -->
+    <section class="page" id="page-7" data-page="7" data-theme="dark">
+      <img class="p7-bg" src="assets/img/page7-bg.jpg" alt="CORTIS GREEN" loading="lazy" />
+      <div class="p7-vignette"></div>
+      <div class="corner-meta on-dark">07 · WHAT YOU WANT</div>
+
+      <div class="cassette-stage">
+        <div class="cassette-wrap" id="cassetteBtn" role="button" tabindex="0" aria-label="点击播放 CORTIS 三首连播：What You Want / REDRED / Wassup">
+          <canvas id="cassette-canvas"></canvas>
+          <!-- Realistic monochrome cassette SVG -->
+          <svg class="cassette-svg" viewBox="0 0 380 240" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#d7d7d7" />
+                <stop offset="45%" stop-color="#b4b4b4" />
+                <stop offset="100%" stop-color="#7c7c7c" />
+              </linearGradient>
+              <linearGradient id="labelGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f2f2f2" />
+                <stop offset="100%" stop-color="#cfcfcf" />
+              </linearGradient>
+              <linearGradient id="winGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#222" />
+                <stop offset="100%" stop-color="#3c3c3c" />
+              </linearGradient>
+            </defs>
+            <!-- Outer shell -->
+            <rect x="6" y="6" width="368" height="228" rx="14" fill="url(#bodyGrad)" stroke="#2a2a2a" stroke-width="2.5" />
+            <rect x="14" y="14" width="352" height="212" rx="10" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
+            <!-- Corner screws -->
+            <g fill="#595959" stroke="#222" stroke-width="1.2">
+              <circle cx="24" cy="24" r="6" /><line x1="20" y1="24" x2="28" y2="24" stroke="#111" stroke-width="1.2" />
+              <circle cx="356" cy="24" r="6" /><line x1="352" y1="24" x2="360" y2="24" stroke="#111" stroke-width="1.2" />
+              <circle cx="24" cy="216" r="6" /><line x1="20" y1="216" x2="28" y2="216" stroke="#111" stroke-width="1.2" />
+              <circle cx="356" cy="216" r="6" /><line x1="352" y1="216" x2="360" y2="216" stroke="#111" stroke-width="1.2" />
+            </g>
+            <!-- Paper label -->
+            <rect x="36" y="28" width="308" height="128" rx="6" fill="url(#labelGrad)" stroke="#333" stroke-width="1.4" />
+            <line x1="48" y1="48" x2="332" y2="48" stroke="rgba(17,17,17,0.35)" stroke-width="1" />
+            <line x1="48" y1="62" x2="332" y2="62" stroke="rgba(17,17,17,0.22)" stroke-width="0.8" />
+            <text x="52" y="43" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="2.2" fill="#181818">CORTIS · SIDE A</text>
+            <text x="328" y="43" text-anchor="end" font-family="Inter, sans-serif" font-size="9" letter-spacing="1.6" fill="#3a3a3a">3 TRACKS</text>
+            <text x="190" y="144" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="500" letter-spacing="3.5" fill="#1f1f1f">WHAT YOU WANT</text>
+            <!-- Center window -->
+            <rect x="76" y="72" width="228" height="58" rx="8" fill="url(#winGrad)" stroke="#111" stroke-width="1.6" />
+            <!-- Left reel -->
+            <g class="cassette-reel" id="reelLeft">
+              <circle cx="122" cy="101" r="24" fill="#d8d8d8" stroke="#1a1a1a" stroke-width="1.5" />
+              <circle cx="122" cy="101" r="14" fill="#2c2c2c" />
+              <g fill="#f0f0f0">
+                <rect x="120" y="88" width="4" height="6" rx="1" />
+                <rect x="120" y="108" width="4" height="6" rx="1" />
+                <rect x="109" y="99" width="6" height="4" rx="1" />
+                <rect x="129" y="99" width="6" height="4" rx="1" />
+                <rect x="112" y="91" width="4" height="5" rx="1" transform="rotate(-45 114 93)" />
+                <rect x="128" y="106" width="4" height="5" rx="1" transform="rotate(-45 130 108)" />
+              </g>
+            </g>
+            <!-- Right reel -->
+            <g class="cassette-reel" id="reelRight">
+              <circle cx="258" cy="101" r="24" fill="#d8d8d8" stroke="#1a1a1a" stroke-width="1.5" />
+              <circle cx="258" cy="101" r="14" fill="#2c2c2c" />
+              <g fill="#f0f0f0">
+                <rect x="256" y="88" width="4" height="6" rx="1" />
+                <rect x="256" y="108" width="4" height="6" rx="1" />
+                <rect x="245" y="99" width="6" height="4" rx="1" />
+                <rect x="265" y="99" width="6" height="4" rx="1" />
+                <rect x="248" y="91" width="4" height="5" rx="1" transform="rotate(-45 250 93)" />
+                <rect x="264" y="106" width="4" height="5" rx="1" transform="rotate(-45 266 108)" />
+              </g>
+            </g>
+            <!-- Tape bridge bar -->
+            <rect x="152" y="86" width="76" height="30" rx="4" fill="#181818" stroke="#444" stroke-width="1" />
+            <line x1="158" y1="101" x2="222" y2="101" stroke="rgba(255,255,255,0.22)" stroke-width="1" stroke-dasharray="4 4" />
+            <!-- Bottom trapezoid opening -->
+            <polygon points="62,234 86,178 294,178 318,234" fill="#6b6b6b" stroke="#222" stroke-width="2" />
+            <circle cx="106" cy="212" r="9" fill="#1a1a1a" />
+            <circle cx="274" cy="212" r="9" fill="#1a1a1a" />
+            <rect x="148" y="200" width="84" height="22" rx="4" fill="#1b1b1b" />
+            <rect x="164" y="206" width="52" height="10" rx="2" fill="#3a3a3a" />
+            <!-- Tape slot guide -->
+            <circle cx="190" cy="228" r="2.6" fill="#222" />
+          </svg>
+        </div>
+        <div class="cassette-status" id="cassetteStatus">CLICK TO PLAY · 01 / 03 · WHAT YOU WANT</div>
+      </div>
+
+      <div class="hint-pill on-dark" id="p7Hint">点击磁带播放 / 暂停（三首连播 · 移开暂停）</div>
+    </section>
+
+    <!-- ==================== PAGE 8 · PENCIL SHARPENER ==================== -->
+    <section class="page" id="page-8" data-page="8" data-theme="light">
+      <div class="corner-meta">08 · SHARPEN</div>
+      <canvas id="p8-bg-canvas"></canvas>
+      <canvas id="p8-scene-canvas"></canvas>
+      <button class="replay-btn" id="p8ReplayBtn" type="button">Replay</button>
+      <div class="hint-pill" id="p8Hint">点击画面重新削笔</div>
+    </section>
+
+    <!-- ==================== PAGE 9 · TEXT CURTAIN ==================== -->
+    <section class="page" id="page-9" data-page="9" data-theme="dark">
+      <img class="p9-bg" src="assets/img/page9-bg.jpg" alt="黑白乐队演出" loading="lazy" />
+      <div class="corner-meta on-dark">09 · CURTAIN</div>
+
+      <div class="p9-paper-sheet" id="p9Paper">
+        <div class="p9-text-final" id="p9FinalText"></div>
+      </div>
+
+      <canvas id="p9-moth-canvas"></canvas>
+      <canvas id="p9-curtain-canvas"></canvas>
+
+      <audio id="p9TearAudio" src="assets/audio/curtain-tear.mp3" preload="auto"></audio>
+      <button class="replay-btn on-dark" id="p9ReplayBtn" type="button">Replay</button>
+      <div class="hint-pill on-dark" id="p9Hint">点击撕开文字帘幕（含音效）</div>
+    </section>
+
+    <!-- ==================== PAGE 10 · CAROUSEL MUSIC BOX ==================== -->
+    <section class="page" id="page-10" data-page="10" data-theme="dark">
+      <div class="corner-meta on-dark">10 · WISH</div>
+      <canvas id="p10-canvas"></canvas>
+      <div class="p10-footer-title">— Happy birthday —</div>
+      <button class="replay-btn on-dark" id="p10ReplayBtn" type="button">Replay</button>
+      <div class="hint-pill on-dark" id="p10Hint">点击开启八音盒与生日快乐歌</div>
+    </section>
+
+
+    <!-- ==================== PAGE 11 · WHITE PARTICLE LACE CAROUSEL ==================== -->
+    <section class="page" id="page-11" data-page="11" data-theme="dark">
+      <div class="corner-meta on-dark">11 · LACE</div>
+      <canvas id="p11-canvas"></canvas>
+    </section>
+
+  </main>
+
+  <!-- Hidden/minimized Spotify official IFrame API mount -->
+  <div class="spotify-dock" id="spotifyDock">
+    <div id="spotifyEmbed"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/manifest.js"></script>
+  <script src="assets/js/page3-burning.js"></script>
+  <script src="assets/js/page5-photowall.js"></script>
+  <script src="assets/js/page7-cassette.js"></script>
+  <script src="assets/js/page8-pencil.js"></script>
+  <script src="assets/js/page9-curtain.js"></script>
+  <script src="assets/js/page10-carousel.js"></script>
+  <script src="assets/js/page4-puzzle.js"></script>
+  <script src="assets/js/page11-carousel-pink.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+</body>
+</html>

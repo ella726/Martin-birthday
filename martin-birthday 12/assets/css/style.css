@@ -1,0 +1,888 @@
+/* =========================================================
+   Martin Birthday — CORTIS · Minimalist Monochrome System
+   Colors: Black / White / Gray (Page 7 Green poster, Page 10 Blue)
+   ========================================================= */
+
+:root {
+  --bg-light: #f6f6f4;
+  --bg-white: #ffffff;
+  --bg-dark: #0e0e0e;
+  --ink: #111111;
+  --ink-muted: #6b6b6b;
+  --ink-soft: #9c9c9c;
+  --line: rgba(17, 17, 17, 0.12);
+  --blue-p10: #0a49ff;
+  --font-serif: "Noto Serif SC", "Noto Serif KR", "Songti SC", "STSong", "Georgia", serif;
+  --font-sans: "Inter", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-script: "Caveat", "Dancing Script", "Snell Roundhand", "Brush Script MT", cursive;
+  --nav-size: 11px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-white);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Main single-page vertical stage (8 full-screen slides, strict 3 -> 10 order) */
+#stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+#stage::-webkit-scrollbar {
+  display: none;
+}
+
+.page {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 540px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Minimalist floating page index nav */
+.page-nav {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+.page-nav.on-dark {
+  background: rgba(14, 14, 14, 0.42);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.page-nav button {
+  all: unset;
+  cursor: pointer;
+  width: 24px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: rgba(17, 17, 17, 0.4);
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.page-nav.on-dark button {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.page-nav button.active {
+  color: var(--ink);
+  font-weight: 600;
+  transform: scale(1.18);
+}
+
+.page-nav.on-dark button.active {
+  color: #ffffff;
+}
+
+/* Subtle bottom scroll cue */
+.scroll-cue {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 80;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(17, 17, 17, 0.45);
+  pointer-events: none;
+  transition: opacity 0.35s ease, color 0.35s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.scroll-cue.on-dark {
+  color: rgba(255, 255, 255, 0.65);
+}
+.scroll-cue .cue-line {
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+/* Subtle interactive hint badge */
+.hint-pill {
+  position: absolute;
+  bottom: 46px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: rgba(17, 17, 17, 0.58);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(17, 17, 17, 0.12);
+  padding: 6px 14px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+  white-space: nowrap;
+}
+.hint-pill.on-dark {
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(0, 0, 0, 0.45);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+.hint-pill.hidden {
+  opacity: 0;
+}
+
+/* Reset / replay control (discreet top-left button inside pages) */
+.replay-btn {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  z-index: 35;
+  all: unset;
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  z-index: 35;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(17, 17, 17, 0.55);
+  border: 1px solid rgba(17, 17, 17, 0.18);
+  background: rgba(255, 255, 255, 0.72);
+  padding: 6px 12px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  transition: all 0.25s ease;
+}
+.replay-btn:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.replay-btn.on-dark {
+  color: rgba(255, 255, 255, 0.78);
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(0, 0, 0, 0.35);
+}
+.replay-btn.on-dark:hover {
+  color: #fff;
+  border-color: #fff;
+}
+
+/* Corner minimal meta label (restraint editorial style) */
+.corner-meta {
+  position: absolute;
+  top: 22px;
+  right: 64px;
+  z-index: 25;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(17, 17, 17, 0.4);
+  pointer-events: none;
+}
+.corner-meta.on-dark {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+/* =========================================================
+   PAGE 3 · BURNING LETTER
+   ========================================================= */
+#page-3 {
+  background: #fafafa;
+}
+
+#burn-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.burn-letter-layer {
+  position: relative;
+  z-index: 5;
+  width: min(760px, 86vw);
+  max-height: 78vh;
+  overflow: hidden;
+  padding: clamp(20px, 4vw, 48px) clamp(18px, 4vw, 44px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.burn-letter-text {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(12.5px, 1.42vw, 15.2px);
+  line-height: 1.56;
+  letter-spacing: 0.01em;
+  color: #1f1c18;
+  text-align: left;
+  white-space: pre-wrap;
+  word-break: keep-all;
+}
+
+.burn-letter-text .burn-para {
+  margin-bottom: 0.72em;
+  opacity: 0;
+  transform: translateY(6px);
+  filter: blur(2px);
+  transition: opacity 1.1s ease, transform 1.1s ease, filter 1.1s ease;
+}
+
+@keyframes p3LetterBreathe {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.94;
+  }
+  50% {
+    transform: translateY(-2.5px);
+    opacity: 1;
+  }
+}
+
+.burn-letter-text.is-breathing .burn-para.visible {
+  animation: p3LetterBreathe 4.8s ease-in-out infinite;
+}
+.burn-letter-text.is-breathing .burn-para.visible:nth-child(2) { animation-delay: 0.6s; }
+.burn-letter-text.is-breathing .burn-para.visible:nth-child(3) { animation-delay: 1.2s; }
+.burn-letter-text.is-breathing .burn-para.visible:nth-child(4) { animation-delay: 1.8s; }
+.burn-letter-text .burn-para.visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+.burn-letter-text .burn-para:last-child {
+  margin-bottom: 0;
+}
+
+/* Subtle paper corner index markings like ref-03 */
+.paper-reg {
+  position: absolute;
+  font-family: var(--font-sans);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: rgba(17, 17, 17, 0.35);
+  z-index: 6;
+  pointer-events: none;
+}
+.paper-reg.tl { top: 26px; left: 28px; }
+.paper-reg.tr { top: 26px; right: 64px; }
+.paper-reg.bl { bottom: 26px; left: 28px; }
+.paper-reg.br { bottom: 26px; right: 64px; }
+
+/* =========================================================
+   PAGE 4 · WATERCOLOR INK PUZZLE FUSION
+   ========================================================= */
+#page-4 {
+  background: #ffffff;
+}
+
+.puzzle-stage {
+  position: relative;
+  width: min(82vw, 76vh, 660px);
+  aspect-ratio: 758 / 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Blended Martin photos sit beneath the transparent-white watercolor puzzle frame */
+.puzzle-photos-mask {
+  position: absolute;
+  left: 25.5%;
+  top: 29.5%;
+  width: 47.5%;
+  height: 36.5%;
+  overflow: hidden;
+  z-index: 2;
+  /* Organic watercolor ink-bleed feathered edge */
+  -webkit-mask-image:
+    radial-gradient(ellipse 68% 66% at 50% 48%, #000 58%, rgba(0,0,0,0.82) 74%, rgba(0,0,0,0.28) 90%, transparent 100%);
+  mask-image:
+    radial-gradient(ellipse 68% 66% at 50% 48%, #000 58%, rgba(0,0,0,0.82) 74%, rgba(0,0,0,0.28) 90%, transparent 100%);
+  filter: grayscale(100%) contrast(1.08) brightness(1.02);
+  opacity: 0.92;
+  transition: filter 0.6s ease;
+}
+
+.puzzle-stage:hover .puzzle-photos-mask {
+  filter: grayscale(35%) contrast(1.05) brightness(1.02);
+}
+
+.puzzle-photo {
+  position: absolute;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  opacity: 0.92;
+}
+
+.puzzle-photo.p1 {
+  /* Horizontal portrait: placed top-left to mid */
+  left: -4%;
+  top: -2%;
+  width: 66%;
+  height: 62%;
+  object-position: center 22%;
+  -webkit-mask-image: radial-gradient(ellipse 78% 75% at 45% 48%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 78% 75% at 45% 48%, #000 55%, transparent 100%);
+}
+
+.puzzle-photo.p2 {
+  /* Crowd/stage profile photo: blended right/bottom */
+  right: -8%;
+  bottom: -6%;
+  width: 64%;
+  height: 68%;
+  object-position: 38% 60%;
+  opacity: 0.85;
+  -webkit-mask-image: radial-gradient(ellipse 75% 78% at 55% 58%, #000 48%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 78% at 55% 58%, #000 48%, transparent 100%);
+}
+
+.puzzle-photo.p3 {
+  /* Sitting portrait: focal anchor bottom-left/center */
+  left: 8%;
+  bottom: -8%;
+  width: 62%;
+  height: 76%;
+  object-position: 50% 24%;
+  opacity: 0.9;
+  -webkit-mask-image: radial-gradient(ellipse 72% 76% at 52% 45%, #000 52%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 76% at 52% 45%, #000 52%, transparent 100%);
+}
+
+.puzzle-frame-overlay {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+/* Soft ink wash vignette behind photos to tie into watercolor frame */
+.puzzle-wash {
+  position: absolute;
+  left: 22%;
+  top: 26%;
+  width: 54%;
+  height: 44%;
+  z-index: 1;
+  background: radial-gradient(ellipse 65% 65% at 50% 50%, rgba(20,20,20,0.08) 0%, rgba(20,20,20,0.02) 60%, transparent 100%);
+  pointer-events: none;
+}
+
+/* =========================================================
+   PAGE 5 · BREATHING PHOTO WALL (ref-05)
+   ========================================================= */
+#page-5 {
+  background: #fafafa;
+}
+
+.wall-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #fafafa;
+}
+
+.wall-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.wall-label-item {
+  position: absolute;
+  font-family: var(--font-sans);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(17, 17, 17, 0.36);
+}
+
+.wall-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  cursor: pointer;
+  z-index: 4;
+  transition: z-index 0s;
+}
+
+.wall-item-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #ededed;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.05);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease;
+}
+
+.wall-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(100%) contrast(1.06);
+  transition: filter 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wall-item.is-active,
+.wall-item:hover {
+  z-index: 40;
+}
+
+.wall-item.is-active .wall-item-inner,
+.wall-item:hover .wall-item-inner {
+  transform: scale(1.09);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.18);
+}
+
+.wall-item.is-active img,
+.wall-item:hover img {
+  filter: grayscale(0%) contrast(1.02);
+  transform: scale(1.03);
+}
+
+.wall-caption {
+  position: absolute;
+  left: 0;
+  bottom: -14px;
+  font-family: var(--font-sans);
+  font-size: 7.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(17, 17, 17, 0.45);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* =========================================================
+   PAGE 6 · BLOCKPRINT COLLAGE
+   ========================================================= */
+#page-6 {
+  background: #f5f5f3;
+}
+
+.blockprint-frame {
+  position: relative;
+  height: min(86vh, 760px);
+  aspect-ratio: 564 / 671;
+  max-width: 92vw;
+  box-shadow: 0 14px 48px rgba(0, 0, 0, 0.08);
+  background: #fff;
+}
+
+.blockprint-bg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  z-index: 1;
+}
+
+.blockprint-slot {
+  position: absolute;
+  z-index: 2;
+  overflow: hidden;
+  /* Blend photo directly into woodcut print grain */
+  mix-blend-mode: multiply;
+  opacity: 0.88;
+  transition: opacity 0.4s ease, filter 0.4s ease;
+}
+
+.blockprint-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.38) brightness(1.08);
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+}
+
+.blockprint-slot:hover {
+  mix-blend-mode: normal;
+  opacity: 0.98;
+  z-index: 5;
+}
+.blockprint-slot:hover img {
+  filter: grayscale(85%) contrast(1.12) brightness(1.02);
+  transform: scale(1.05);
+}
+
+/* =========================================================
+   PAGE 7 · CASSETTE + SPOTIFY IFRAME API (CORTIS GREEN)
+   ========================================================= */
+#page-7 {
+  background: #101511;
+}
+
+.p7-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 1;
+  filter: brightness(0.92);
+}
+
+.p7-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(circle at 50% 50%, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.45) 100%);
+  pointer-events: none;
+}
+
+.cassette-stage {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.cassette-wrap {
+  position: relative;
+  width: clamp(260px, 38vw, 420px);
+  aspect-ratio: 1.58 / 1;
+  cursor: pointer;
+  will-change: transform;
+  filter: drop-shadow(0 26px 40px rgba(0, 0, 0, 0.55));
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cassette-wrap:hover {
+  transform: scale(1.03);
+}
+
+#cassette-canvas {
+  position: absolute;
+  left: -35%;
+  top: -15%;
+  width: 170%;
+  height: 220%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cassette-svg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cassette-reel {
+  transform-origin: center center;
+  transform-box: fill-box;
+}
+
+.cassette-status {
+  position: relative;
+  z-index: 5;
+  margin-top: 26px;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 6px 14px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+/* Minimalized Spotify embed container (kept accessible for browser audio policies) */
+.spotify-dock {
+  position: fixed;
+  bottom: 12px;
+  left: 12px;
+  width: 1px;
+  height: 1px;
+  opacity: 0.001;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.spotify-dock.fallback-visible {
+  width: 280px;
+  height: 80px;
+  opacity: 0.92;
+  pointer-events: auto;
+  z-index: 95;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+}
+
+/* =========================================================
+   PAGE 8 · PENCIL SHARPENER + FLOATING WORDS & STAFF
+   ========================================================= */
+#page-8 {
+  background: #ffffff;
+}
+
+#p8-bg-canvas,
+#p8-scene-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#p8-bg-canvas { z-index: 1; }
+#p8-scene-canvas { z-index: 3; cursor: pointer; }
+
+/* =========================================================
+   PAGE 9 · TEXT CURTAIN + MOTH-EMERGING KOREAN TEXT
+   ========================================================= */
+#page-9 {
+  background: #0d0d0d;
+}
+
+.p9-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  filter: grayscale(100%) contrast(1.06) brightness(0.75);
+}
+
+.p9-paper-sheet {
+  position: relative;
+  z-index: 3;
+  width: min(740px, 88vw);
+  max-height: 78vh;
+  padding: clamp(22px, 4vw, 44px) clamp(20px, 4.2vw, 48px);
+  background: rgba(252, 252, 250, 0.94);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  opacity: 0;
+  transform: scale(0.985);
+  transition: opacity 0.9s ease, transform 1.2s ease, box-shadow 1.2s ease;
+}
+
+.p9-paper-sheet.revealed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+#p9-moth-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.p9-text-final {
+  position: relative;
+  z-index: 5;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(12px, 1.4vw, 15px);
+  line-height: 1.92;
+  color: #161616;
+  white-space: pre-wrap;
+  word-break: keep-all;
+}
+
+.p9-text-final .p9-char {
+  display: inline;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.p9-text-final .p9-char.settled {
+  opacity: 1;
+}
+
+#p9-curtain-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 8;
+  cursor: pointer;
+  touch-action: none;
+}
+
+/* =========================================================
+   PAGE 10 · CAROUSEL MUSIC BOX (BLUE)
+   ========================================================= */
+#page-10 {
+  background: var(--blue-p10);
+}
+
+#p10-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.p10-footer-title {
+  position: absolute;
+  bottom: clamp(46px, 8vh, 84px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  font-family: var(--font-script);
+  font-size: clamp(24px, 3.6vw, 38px);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 2px 18px rgba(255, 255, 255, 0.25);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* =========================================================
+   RESPONSIVE TUNING
+   ========================================================= */
+@media (max-width: 720px) {
+  .page-nav {
+    right: 8px;
+    padding: 8px 4px;
+    gap: 6px;
+  }
+  .page-nav button {
+    width: 20px;
+    height: 18px;
+    font-size: 9px;
+  }
+  .corner-meta {
+    right: 40px;
+    font-size: 9px;
+  }
+  .burn-letter-text {
+    font-size: 11.8px;
+    line-height: 1.48;
+  }
+  .p9-text-final {
+    font-size: 11.5px;
+    line-height: 1.75;
+  }
+  .hint-pill {
+    bottom: 42px;
+    font-size: 10px;
+    padding: 5px 12px;
+  }
+  .scroll-cue {
+    bottom: 14px;
+    font-size: 9px;
+  }
+}
+
+/* Seamless fused watercolor collage behind alpha puzzle frame */
+.puzzle-fused-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 2;
+  filter: grayscale(100%) contrast(1.03);
+  transition: filter 0.6s ease;
+}
+.puzzle-stage:hover .puzzle-fused-bg {
+  filter: grayscale(70%) contrast(1.02);
+}
+
+/* Page 4 outer-edge fading drift overlay */
+#p4-edge-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* Page 11 · White Particle Lace Carousel (Original dark bg, pure white glowing particles) */
+#page-11 {
+  background:
+    linear-gradient(rgba(9, 9, 10, 0.58), rgba(9, 9, 10, 0.66)),
+    url('../img/page11-graffiti-bg.jpg') center/cover no-repeat;
+}
+#p11-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#p10Hint {
+  bottom: clamp(104px, 14vh, 138px);
+}
